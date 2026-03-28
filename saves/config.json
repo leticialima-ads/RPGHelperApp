@@ -1,0 +1,21 @@
+{
+    "theme": {
+        "mode": "dark",
+        "primary_color": "#2E86AB",
+        "secondary_color": "#A23B72",
+        "background_color": "#1E1E2E",
+        "foreground_color": "#CDD6F4",
+        "accent_color": "#CBA6F7"
+    },
+    "game": {
+        "system": "D&D 5e",
+        "dice_animation": true,
+        "auto_save": true,
+        "auto_save_interval": 300
+    },
+    "ui": {
+        "font_family": "Segoe UI",
+        "font_size": 11,
+        "animation_speed": "medium"
+    }
+}

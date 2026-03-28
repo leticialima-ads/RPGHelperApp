@@ -1,0 +1,15 @@
+# Meu RPG Assistant - Dependências
+
+# Interface Gráfica
+tkinter  # Já vem com Python
+
+# Para futuras expansões:
+# pillow==10.0.0  # Para manipulação de imagens
+# pygame==2.5.0   # Para sons e animações
+# matplotlib==3.7.0  # Para gráficos e estatísticas
+# numpy==1.24.0   # Para cálculos avançados
+
+# Desenvolvimento
+# black==23.3.0   # Formatação de código
+# pylint==2.17.0  # Análise estática
+# pytest==7.3.1   # Testes unitários

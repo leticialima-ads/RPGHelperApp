@@ -1,0 +1,132 @@
+@echo off
+chcp 65001 > nul
+color 0A
+cls
+
+echo.
+echo ╔══════════════════════════════════════════════════╗
+echo ║           🎲 MEU RPG ASSISTANT 🎲               ║
+echo ╚══════════════════════════════════════════════════╝
+echo.
+echo 📁 Pasta atual: %cd%
+echo.
+
+REM Verifica se está na pasta certa
+if not exist "main.py" (
+    echo ❌ ERRO: Não estou na pasta RPGHelperApp!
+    echo.
+    echo Vou tentar encontrar automaticamente...
+    
+    if exist "%USERPROFILE%\Desktop\RPGHelperApp\main.py" (
+        cd /d "%USERPROFILE%\Desktop\RPGHelperApp"
+        echo ✅ Encontrei! Mudando para: %cd%
+    ) else (
+        echo ❌ Não encontrei a pasta RPGHelperApp.
+        echo.
+        echo Por favor, coloque este arquivo .bat na mesma
+        echo pasta que: main.py, gui.py, etc.
+        pause
+        exit
+    )
+)
+
+echo.
+echo ✅ Tudo certo! Pasta do projeto encontrada.
+echo.
+
+:menu
+cls
+echo ╔══════════════════════════════════════════════════╗
+echo ║                 MENU PRINCIPAL                  ║
+echo ╚══════════════════════════════════════════════════╝
+echo.
+echo 📁 Pasta: %cd%
+echo.
+echo [1] 🚀 Executar RPG Assistant
+echo [2] 📂 Abrir pasta no Explorador
+echo [3] 🛠️  Criar pastas necessárias
+echo [4] 🔍 Verificar arquivos
+echo [5] 🎮 Executar teste rápido
+echo [6] ❌ Sair
+echo.
+
+set /p escolha="Escolha uma opção (1-6): "
+
+if "%escolha%"=="1" goto executar
+if "%escolha%"=="2" goto explorador
+if "%escolha%"=="3" goto criar_pastas
+if "%escolha%"=="4" goto verificar
+if "%escolha%"=="5" goto teste
+if "%escolha%"=="6" goto sair
+
+echo.
+echo ❌ Opção inválida! Pressione qualquer tecla para tentar novamente.
+pause > nul
+goto menu
+
+:executar
+echo.
+echo 🚀 Iniciando Meu RPG Assistant...
+echo Aguarde alguns segundos...
+echo.
+python main.py
+if errorlevel 1 (
+    echo.
+    echo ⚠️  O programa encontrou um erro!
+    echo.
+    pause
+)
+goto menu
+
+:explorador
+echo.
+echo 📂 Abrindo pasta no Explorador...
+explorer .
+goto menu
+
+:criar_pastas
+echo.
+echo 🛠️  Criando pastas necessárias...
+if not exist "saves" mkdir saves
+if not exist "saves\personagens" mkdir saves\personagens
+if not exist "saves\magias" mkdir saves\magias
+if not exist "saves\autosave" mkdir saves\autosave
+if not exist "assets" mkdir assets
+if not exist "assets\icons" mkdir assets\icons
+if not exist "assets\fonts" mkdir assets\fonts
+if not exist "logs" mkdir logs
+echo ✅ Pastas criadas/verificadas!
+pause
+goto menu
+
+:verificar
+echo.
+echo 🔍 Verificando arquivos necessários...
+echo.
+echo Arquivos .py encontrados:
+dir *.py
+echo.
+echo Pastas:
+dir /ad
+echo.
+pause
+goto menu
+
+:teste
+echo.
+echo 🎮 Executando teste rápido do Python...
+python --version
+echo.
+echo Testando tkinter...
+python -c "import tkinter; print('✅ tkinter funciona!')"
+echo.
+pause
+goto menu
+
+:sair
+echo.
+echo Obrigado por usar Meu RPG Assistant!
+echo Até a próxima aventura! ⚔️
+echo.
+timeout /t 3 > nul
+exit

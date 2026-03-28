@@ -1,0 +1,11 @@
+meu_rpg_assistant/
+├── main.py          # Ponto de entrada
+├── gui.py           # Interface gráfica
+├── personagens.py   # Sistema de personagens
+├── combate.py       # Sistema de combate
+├── magias.py        # Catálogo de magias
+├── dados.py         # Rolagem de dados
+├── utils.py         # Funções utilitárias
+├── saves/           # Dados salvos
+├── assets/          # Recursos visuais
+└── logs/            # Logs do sistema
